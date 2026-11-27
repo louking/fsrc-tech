@@ -9,6 +9,8 @@ A running log of notable updates to this wiki. Newest entries at the top.
   - Turn off Smart App Control before installing. On the replacement laptop, Windows turned it on during the install, and it blocked the TM reader and chip reader clients.
   - Check the laptop clock, since the clients stamp results and scans with it while chip reads use the reader's GPS time. The replacement laptop's clock wasn't syncing at all (`Local CMOS Clock`) and was 15.9s fast.
 - `applications/tmtility.md`: the `None` race filter gotcha now says that the results page resends its race when the server session has lost it ([tm-csv-connector#173](https://github.com/louking/tm-csv-connector/issues/173)). On the replacement laptop, the results table went empty while the Race dropdown still showed the race, and changing the race away and back fixed it. The cause wasn't found or reproduced. In tm-csv-connector 1.9.1.
+- `applications/scoretility.md`: new architecture note on the Filter Results view, in rrwebapp 4.4.0 ([rrwebapp#700](https://github.com/louking/rrwebapp/issues/700)). It reduces a very large results file to the rows Edit Participants would show with a Match value, in Import's format, and accepts age groups in place of ages. Prompted by the 2026 Marine Corps Marathon results (24,973 rows, 2,367 kept for FSRC). `resultsfilter.py` is added to the testing note's list of covered modules.
+- `applications/scoretility.md`: new gotcha that in dev only the `app` container mounts the source, so the Celery workers keep running old code until their image is rebuilt.
 
 ## 2026-11-11
 
