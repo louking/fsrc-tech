@@ -2,6 +2,14 @@
 
 A running log of notable updates to this wiki. Newest entries at the top.
 
+## 2026-11-27
+
+- `applications/tmtility.md`: three new gotchas from setting up a replacement race laptop, each linking the tm-csv-connector admin guide section that now covers it:
+  - The database lives in a Docker volume, not the install directory, so moving to a new laptop needs a backup and a restore into the same release.
+  - Turn off Smart App Control before installing. On the replacement laptop, Windows turned it on during the install, and it blocked the TM reader and chip reader clients.
+  - Check the laptop clock, since the clients stamp results and scans with it while chip reads use the reader's GPS time. The replacement laptop's clock wasn't syncing at all (`Local CMOS Clock`) and was 15.9s fast.
+- `applications/tmtility.md`: the `None` race filter gotcha now says that the results page resends its race when the server session has lost it ([tm-csv-connector#173](https://github.com/louking/tm-csv-connector/issues/173)). On the replacement laptop, the results table went empty while the Race dropdown still showed the race, and changing the race away and back fixed it. The cause wasn't found or reproduced. In tm-csv-connector 1.9.1.
+
 ## 2026-11-11
 
 - `applications/tmtility.md`: updated for tm-csv-connector 1.9.0 ([release notes](https://github.com/louking/tm-csv-connector/releases/tag/1.9.0)), which also releases the #154, #157 and #163 changes added 2026-10-31.
