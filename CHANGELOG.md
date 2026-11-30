@@ -2,6 +2,10 @@
 
 A running log of notable updates to this wiki. Newest entries at the top.
 
+## 2026-11-30 (2)
+
+- `applications/tmtility.md`: the leaderboard note drops the old rsync-over-SSH upload, which was removed from tmtility ([tm-csv-connector#174](https://github.com/louking/tm-csv-connector/issues/174)). The database gotcha now says the nightly dump job comes from `config/cronjobs.example` on a fresh install. In tm-csv-connector 1.9.2.
+
 ## 2026-11-30
 
 - `applications/wordpress-docker.md`: new prod-only `syncthing` service in the stack (a Compose profile), which receives RaceDay Scoring leaderboard files from the race laptop into `leaderboards/` ([wordpress-docker#4](https://github.com/louking/wordpress-docker/issues/4), [tm-csv-connector#174](https://github.com/louking/tm-csv-connector/issues/174)). Three new gotchas: the Apache config that turns off PHP, `.htaccess` and symlinks in `wp-content/leaderboards`, profiles not skipping interpolation, and the `.stignore` defined inline in `docker-compose.yml`. A local test confirmed that without the Apache config a synced `.php` file runs and a synced symlink can expose files outside the folder. The `.stignore` gained a leading `*.html/**` after Syncthing's expanded patterns showed that `!*.html` also admitted files inside a directory named `*.html`. Released in wordpress-docker 1.1.0.
