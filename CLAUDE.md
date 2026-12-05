@@ -77,7 +77,7 @@ Release status is process too: don't tag a gotcha with "not yet released" or "si
 
 ## Edits from source-repo sessions
 
-Sessions rooted in a source repo don't load this file, so the rules they most often miss (release status off pages, short gotchas, one CHANGELOG section per commit, qualified issue link text, leave changes uncommitted) are repeated in the "fsrc-tech wiki sync" sections of Lou's user-level `CLAUDE.md` files: `C:\Users\lking\.claude\CLAUDE.md` for Windows sessions and `/home/lking/.claude/CLAUDE.md` for WSL ones. When one of those rules changes here, update both copies too.
+Sessions rooted in a source repo don't load this file, so the rules they most often miss (release status off pages, short gotchas, no exploit detail in security gotchas, one CHANGELOG section per commit, qualified issue link text, leave changes uncommitted) are repeated in the "fsrc-tech wiki sync" sections of Lou's user-level `CLAUDE.md` files: `C:\Users\lking\.claude\CLAUDE.md` for Windows sessions and `/home/lking/.claude/CLAUDE.md` for WSL ones. When one of those rules changes here, update both copies too.
 
 ## License
 
