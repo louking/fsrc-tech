@@ -2,6 +2,13 @@
 
 A running log of notable updates to this wiki. Newest entries at the top.
 
+## 2026-12-05
+
+- `applications/membertility.md`: new gotcha on stored emails with trailing whitespace, which MySQL ignores in comparisons but the FSRC Community rejects on invite ([members#758](https://github.com/louking/members/issues/758)). The user admin trim is in loutilities 3.13.2, which members now pins. The sync change is in members 2.7.0.
+- `applications/membertility.md`: new coaching module, with an architecture note on training programs and the Participant Contacts page ([members#749](https://github.com/louking/members/issues/749)). In members 2.7.0. [members#759](https://github.com/louking/members/issues/759) proposes setting each program's dates from its RunSignup event instead of by hand.
+- `applications/membertility.md`: new architecture note on `syncclub-new`, the incremental club member sync, and its RunSignup failure reporting ([members#739](https://github.com/louking/members/issues/739), [members#757](https://github.com/louking/members/issues/757)). In members 2.7.0.
+- `applications/membertility.md`: new gotcha on the slow first page load after a deploy while the JS/CSS bundles are built ([members#760](https://github.com/louking/members/issues/760)). Seen on the first load of the Participant Contacts page after it was deployed.
+
 ## 2026-11-30 (2)
 
 - `applications/tmtility.md`: the leaderboard note drops the old rsync-over-SSH upload, which was removed from tmtility ([tm-csv-connector#174](https://github.com/louking/tm-csv-connector/issues/174)). The database gotcha now says the nightly dump job comes from `config/cronjobs.example` on a fresh install. In tm-csv-connector 1.9.2.
