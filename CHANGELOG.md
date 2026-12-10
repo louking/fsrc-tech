@@ -2,6 +2,11 @@
 
 A running log of notable updates to this wiki. Newest entries at the top.
 
+## 2026-12-06
+
+- `applications/membertility.md`: new architecture note on `syncraces` and `syncraces-new`, the full and incremental training program syncs to the FSRC Community, which replace `syncrace` ([members#740](https://github.com/louking/members/issues/740)), with their cron schedule. New gotcha: set a program's group only after its race is renewed and before registration opens, which is how programs are rolled out one at a time. The community module summary now lists the incremental registrant sync. Not in a release yet (as of 2.7.1.beta2).
+- `applications/membertility.md`: the slow first page load gotcha now describes the background bundle build at app container start, and the `.dockerignore` that keeps built bundles and webassets' cache out of the image ([members#760](https://github.com/louking/members/issues/760)). Not in a release yet (as of 2.7.1.beta2).
+
 ## 2026-12-05
 
 - `applications/membertility.md`: new gotcha on stored emails with trailing whitespace, which MySQL ignores in comparisons but the FSRC Community rejects on invite ([members#758](https://github.com/louking/members/issues/758)). The user admin trim is in loutilities 3.13.2, which members now pins. The sync change is in members 2.7.0.
