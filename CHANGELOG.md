@@ -2,6 +2,11 @@
 
 A running log of notable updates to this wiki. Newest entries at the top.
 
+## 2026-12-14
+
+- `applications/membertility.md`: new architecture note on community group dependencies ([members#750](https://github.com/louking/members/issues/750)), which keep people who aren't in a required group, such as `club-members`, out of the groups that depend on it, and add people back to groups managed by hand once they qualify again. The note covers the cron order the syncs need. Not in a release yet (as of 2.7.1.beta4).
+- `applications/membertility.md`: new architecture note on `syncemails`, which adds an account to its groups within minutes of its owner adding an alternate email ([members#742](https://github.com/louking/members/issues/742)). The community module summary lists it with the other incremental syncs. Not in a release yet (as of 2.7.1.beta4).
+
 ## 2026-12-06
 
 - `applications/membertility.md`: new architecture note on `syncraces` and `syncraces-new`, the full and incremental training program syncs to the FSRC Community, which replace `syncrace` ([members#740](https://github.com/louking/members/issues/740)), with their cron schedule. New gotcha: set a program's group only after its race is renewed and before registration opens, which is how programs are rolled out one at a time. The community module summary now lists the incremental registrant sync. Not in a release yet (as of 2.7.1.beta2).
