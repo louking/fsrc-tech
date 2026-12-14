@@ -7,6 +7,18 @@ All apps and the website run as [docker-compose](https://docs.docker.com/compose
 - Last server upgrade completed: Feb 20, 2025
 - [Caddy](caddy.md) runs as its own container and acts as the edge reverse proxy in front of all the app containers, handling TLS/domain routing for the whole server
 
+## FSRC Community forum
+
+The [FSRC Community](../GLOSSARY.md) forum is the one exception to docker-compose. It's a standard self-hosted Discourse install on the same server, run with Discourse's own launcher and configured in its `app.yml`. [Caddy](caddy.md) proxies to it like the other apps. Plugins are added in `app.yml` too.
+
+Forum uploads (images, video and other attachments) are stored in [DigitalOcean Spaces](https://www.digitalocean.com/products/spaces), DigitalOcean's S3-compatible object storage, and served through the Spaces CDN. The forum's JS and CSS assets are uploaded there at build time and served from the same CDN, and forum backups are written to Spaces too. Discourse's S3 settings are environment variables in `app.yml`, so they don't appear in the forum's admin settings.
+
+Direct uploads to Spaces are on, so the browser sends each file straight to the bucket and only small signed-URL requests pass through Cloudflare, Caddy and nginx. The site's attachment size limit is the only upload size limit.
+
+- **The bucket's CORS rule is set by hand.** `app.yml` turns off Discourse's own CORS setup, so the rule lives only in Spaces. Direct uploads need it to expose the `ETag` header, which the DigitalOcean control panel can't set, so it's applied with `s3cmd setcors`. That call replaces every rule on the bucket, so the XML has to keep the existing ones. Without `ETag`, uploads fail in the browser.
+- **Video is stored as uploaded.** Discourse compresses images in the browser before upload, but it doesn't compress video. The forum's upload size limit is what keeps video storage and bandwidth down, and members are asked to share Vimeo or YouTube links for longer videos.
+- **Don't replace upload files in Spaces directly.** Discourse records each upload's SHA1 checksum and size, so a file changed in Spaces (for example, recompressed) no longer matches the database, and integrity checks and rebakes can flag or break the posts that use it.
+
 ## Development
 
 - Development is done using [Cursor](https://cursor.com/blog/cursor-3), which is based on [Visual Studio Code](https://code.visualstudio.com/)

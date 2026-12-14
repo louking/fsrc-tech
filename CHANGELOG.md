@@ -2,6 +2,10 @@
 
 A running log of notable updates to this wiki. Newest entries at the top.
 
+## 2026-12-14 (2)
+
+- `infrastructure/hosting.md`: new FSRC Community forum section: the self-hosted Discourse install configured in its `app.yml`, its uploads, assets and backups in DigitalOcean Spaces behind the Spaces CDN, and direct uploads to Spaces. Three notes: the hand-set CORS rule, video stored as uploaded, and not replacing upload files in Spaces. The `infrastructure/README.md` index entry mentions the new section. Prompted by research into forum video uploads.
+
 ## 2026-12-14
 
 - `applications/membertility.md`: new architecture note on community group dependencies ([members#750](https://github.com/louking/members/issues/750)), which keep people who aren't in a required group, such as `club-members`, out of the groups that depend on it, and add people back to groups managed by hand once they qualify again. The note covers the cron order the syncs need. Not in a release yet (as of 2.7.1.beta4).
