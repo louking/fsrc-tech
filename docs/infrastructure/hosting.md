@@ -19,6 +19,8 @@ Direct uploads to Spaces are on, so the browser sends each file straight to the 
 - **Video is stored as uploaded.** Discourse compresses images in the browser before upload, but it doesn't compress video. The forum's upload size limit is what keeps video storage and bandwidth down, and members are asked to share Vimeo or YouTube links for longer videos.
 - **Don't replace upload files in Spaces directly.** Discourse records each upload's SHA1 checksum and size, so a file changed in Spaces (for example, recompressed) no longer matches the database, and integrity checks and rebakes can flag or break the posts that use it.
 
+The forum sends email through Amazon SES. SES publishes bounces to an SNS topic, and SNS posts them to the forum's `/webhooks/aws` endpoint, which accepts only topics listed in the `aws_sns_topic_arn_allowlist` site setting. Discourse uses bounces to raise a member's bounce score and stop emailing addresses that keep bouncing. It ignores complaints sent through SNS. Complaints reach the forum because SES email feedback forwarding is on, which emails them to the message's return address.
+
 ## Development
 
 - Development is done using [Cursor](https://cursor.com/blog/cursor-3), which is based on [Visual Studio Code](https://code.visualstudio.com/)

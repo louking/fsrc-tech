@@ -2,6 +2,10 @@
 
 A running log of notable updates to this wiki. Newest entries at the top.
 
+## 2026-12-16
+
+- `infrastructure/hosting.md`: the FSRC Community forum section now covers email. The forum sends through Amazon SES, gets bounces through an SNS subscription to its `/webhooks/aws` endpoint, and gets complaints by SES email feedback forwarding. Prompted by bounces not reaching the forum, because the SNS topic had no subscription.
+
 ## 2026-12-14 (2)
 
 - `infrastructure/hosting.md`: new FSRC Community forum section: the self-hosted Discourse install configured in its `app.yml`, its uploads, assets and backups in DigitalOcean Spaces behind the Spaces CDN, and direct uploads to Spaces. Three notes: the hand-set CORS rule, video stored as uploaded, and not replacing upload files in Spaces. The `infrastructure/README.md` index entry mentions the new section. Prompted by research into forum video uploads.
