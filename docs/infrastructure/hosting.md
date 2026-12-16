@@ -11,6 +11,8 @@ All apps and the website run as [docker-compose](https://docs.docker.com/compose
 
 The [FSRC Community](../GLOSSARY.md) forum is the one exception to docker-compose. It's a standard self-hosted Discourse install on the same server, run with Discourse's own launcher and configured in its `app.yml`. [Caddy](caddy.md) proxies to it like the other apps. Plugins are added in `app.yml` too.
 
+The forum uses the [FKB Pro](https://github.com/VaperinaDEV/fkb-pro-theme) theme, which shows topic lists as cards with a preview of each topic's first post. Members don't use passwords: they accept an invitation and log in with a one-time code emailed to them. Discourse is updated about monthly, and its screen labels can change between releases, so member help describes actions rather than quoting labels.
+
 Forum uploads (images, video and other attachments) are stored in [DigitalOcean Spaces](https://www.digitalocean.com/products/spaces), DigitalOcean's S3-compatible object storage, and served through the Spaces CDN. The forum's JS and CSS assets are uploaded there at build time and served from the same CDN, and forum backups are written to Spaces too. Discourse's S3 settings are environment variables in `app.yml`, so they don't appear in the forum's admin settings.
 
 Direct uploads to Spaces are on, so the browser sends each file straight to the bucket and only small signed-URL requests pass through Cloudflare, Caddy and nginx. The site's attachment size limit is the only upload size limit.

@@ -2,6 +2,10 @@
 
 A running log of notable updates to this wiki. Newest entries at the top.
 
+## 2026-12-16 (2)
+
+- `infrastructure/hosting.md`: the FSRC Community forum section now names the FKB Pro theme and says members log in with emailed one-time codes rather than passwords, and that Discourse is updated about monthly. Prompted by updating the member training videos.
+
 ## 2026-12-16
 
 - `infrastructure/hosting.md`: the FSRC Community forum section now covers email. The forum sends through Amazon SES, gets bounces through an SNS subscription to its `/webhooks/aws` endpoint, and gets complaints by SES email feedback forwarding. Prompted by bounces not reaching the forum, because the SNS topic had no subscription.
